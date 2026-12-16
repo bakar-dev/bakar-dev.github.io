@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { profile } from "@/lib/data";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
-const STEP_MS = 320;
+const STEP_MS = 220;
 
 export function BootSequence() {
   const reduced = usePrefersReducedMotion();
@@ -46,16 +46,20 @@ export function BootSequence() {
     };
     raf = requestAnimationFrame(tick);
 
-    const done = setTimeout(
-      () => {
-        setBooting(false);
-        sessionStorage.setItem("os-booted", "1");
-        document.body.style.overflow = "";
-      },
-      500 + total * STEP_MS + 900,
-    );
+    const finish = () => {
+      setBooting(false);
+      sessionStorage.setItem("os-booted", "1");
+      document.body.style.overflow = "";
+    };
+    const done = setTimeout(finish, 500 + total * STEP_MS + 600);
+
+    // Any key, click or tap skips the boot screen.
+    window.addEventListener("keydown", finish, { once: true });
+    window.addEventListener("pointerdown", finish, { once: true });
 
     return () => {
+      window.removeEventListener("keydown", finish);
+      window.removeEventListener("pointerdown", finish);
       stepTimers.forEach(clearTimeout);
       clearTimeout(done);
       cancelAnimationFrame(raf);
@@ -143,6 +147,9 @@ export function BootSequence() {
                 Welcome.
               </motion.p>
             )}
+            <p className="mt-6 text-center text-[10px] uppercase tracking-[0.25em] text-ink-faint">
+              Press any key to skip
+            </p>
           </div>
         </motion.div>
       )}

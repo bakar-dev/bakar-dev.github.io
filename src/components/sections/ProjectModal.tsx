@@ -75,7 +75,7 @@ export function ProjectModal({
                 className="absolute inset-0 size-full"
               />
               {/* readability scrim so header text always reads over the shot */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/85 to-void/45" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/90 to-void/70" />
               <div className="absolute inset-0 flex flex-col justify-end p-6">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent-2">
                   <span className="size-1 rounded-full bg-accent-2" />

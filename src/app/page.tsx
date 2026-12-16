@@ -17,12 +17,16 @@ export default function Home() {
     description: profile.tagline,
     email: profile.email,
     url: "https://bakar-dev.github.io",
+    sameAs: profile.socials.filter((s) => s.label !== "Email").map((s) => s.href),
     knowsAbout: [
-      "AI Engineering",
-      "SaaS Architecture",
-      "Next.js",
+      "Full-Stack Engineering",
       "React",
-      "LLM Agents",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "PostgreSQL",
+      "Retrieval-augmented generation",
+      "LLM agents",
     ],
   };
 

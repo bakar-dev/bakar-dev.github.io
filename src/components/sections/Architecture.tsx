@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const COLS = 5;
 
 function pos(node: ArchNode) {
-  const x = 8 + (node.col / (COLS - 1)) * 84; // 8%..92%
+  const x = 13 + (node.col / (COLS - 1)) * 72; // 13%..85%, room for labels
   const y = 14 + (node.row - 1) * 26; // rows ~1..3
   return { x, y };
 }
@@ -48,8 +48,8 @@ export function Architecture() {
       <SectionHeading
         index="04"
         kicker="Architecture Playground"
-        title="How I think in systems."
-        description="A reference architecture for the AI-native SaaS I build. Hover any node to trace its connections, understand the decision, and see how it scales."
+        title="A real system I designed and run."
+        description="The production architecture behind Vyspero, my AI support agent for Shopify stores. Hover any node to trace its connections, see why it is built that way, and how it holds up under load."
       />
 
       <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
@@ -58,8 +58,8 @@ export function Architecture() {
           <div className="grid-bg absolute inset-0 opacity-30" />
 
           {/* layer labels */}
-          <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-between px-[6%] font-mono text-[9px] uppercase tracking-[0.15em] text-ink-faint">
-            {["Client", "Edge", "Services", "AI", "Data"].map((l) => (
+          <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-between px-[9%] font-mono text-[9px] uppercase tracking-[0.15em] text-ink-faint">
+            {["Clients", "Edge", "API", "Agent & jobs", "Data & services"].map((l) => (
               <span key={l}>{l}</span>
             ))}
           </div>
@@ -187,7 +187,7 @@ export function Architecture() {
                   request flow
                 </p>
                 <p className="max-w-xs text-pretty leading-relaxed">
-                  Client → Edge → API → (Workers / AI Agents) → Data. Hover any
+                  Widget → Caddy → NestJS → (Agent loop / Jobs) → Data. Hover any
                   node to understand the decision and its scaling story.
                 </p>
               </motion.div>

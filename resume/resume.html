@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muhib Bur Rahmaan Bakar - Resume</title>
+<!-- Source for public/resume.pdf. Rebuild with: npm run resume -->
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1a1d26; font-size: 9.6pt; line-height: 1.4; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  header { border-bottom: 2px solid #3b4fd8; padding-bottom: 7px; margin-bottom: 9px; }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: -0.3px; }
+  .role { font-size: 11pt; color: #3b4fd8; font-weight: 600; margin-top: 1px; }
+  .contact { margin-top: 4px; color: #444; font-size: 9pt; }
+  .contact span + span::before { content: "  |  "; color: #aaa; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.2px; color: #3b4fd8; margin: 11px 0 4px; border-bottom: 1px solid #dfe2ee; padding-bottom: 2px; }
+  p { margin: 0 0 4px; }
+  ul { margin: 2px 0 5px; padding-left: 15px; }
+  li { margin: 1px 0; }
+  .item { margin-bottom: 6px; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .head b { font-size: 10pt; }
+  .when { color: #555; white-space: nowrap; font-size: 9pt; }
+  .sub { color: #555; font-style: italic; }
+  .skills { display: grid; grid-template-columns: 82px 1fr; gap: 1px 8px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Muhib Bur Rahmaan Bakar</h1>
+  <div class="role">Senior Full-Stack Engineer &middot; AI Product Engineer</div>
+  <div class="contact">
+    <span>Lahore, Pakistan (open to remote)</span><span>+92 313 6970244</span><span><a href="mailto:muhib.bakar@gmail.com">muhib.bakar@gmail.com</a></span>
+  </div>
+  <div class="contact">
+    <span><a href="https://github.com/bakar-dev">github.com/bakar-dev</a></span><span><a href="https://bakar-dev.github.io">bakar-dev.github.io</a></span><span><a href="https://www.linkedin.com/in/bakardev">linkedin.com/in/bakardev</a></span><span><a href="https://vyspero.com">vyspero.com</a></span>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Senior full-stack engineer with 7+ years building SaaS products and enterprise web applications in React, Next.js, Node.js, NestJS and TypeScript. Principal Software Engineer at NorthBay Solutions, building AI-powered legal research for Intelligize (a LexisNexis company), used by most Am Law 100 firms and all Big Four accounting firms.</p>
+<p>Founder and sole engineer of Vyspero, an AI customer-support agent for Shopify stores: retrieval-augmented chat, a 14 kB embeddable widget, order lookup, live human handoff and WhatsApp order confirmation. Designed, built and deployed end to end; live in production with its first paying merchant.</p>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>Frontend</dt><dd>React, Next.js, TypeScript, Redux Toolkit, RTK Query, Tailwind CSS, Material UI, Highcharts, virtualized lists, Vite</dd>
+  <dt>Backend</dt><dd>Node.js, NestJS, Express, REST, Server-Sent Events, WebSockets, Prisma, Drizzle, BullMQ</dd>
+  <dt>Data</dt><dd>PostgreSQL, pgvector, PostGIS, Redis, MongoDB</dd>
+  <dt>AI</dt><dd>RAG, embeddings and vector search, LLM tool calling, streaming, multi-provider fallback (OpenAI, Gemini, Groq), OCR extraction, prompt-injection guardrails</dd>
+  <dt>Integrations</dt><dd>Shopify Admin API and OAuth, WhatsApp Cloud API, Stripe, SMTP/IMAP, transactional email</dd>
+  <dt>DevOps</dt><dd>Docker, Docker Compose, Caddy, Linux servers (Hetzner), AWS, GitHub Actions, Vercel &middot; Testing: Vitest, Jest, Playwright</dd>
+</dl>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="head"><b>Principal Software Engineer &mdash; NorthBay Solutions, Lahore</b><span class="when">Mar 2022 &ndash; Present</span></div>
+  <ul>
+    <li>Lead frontend product work on Intelligize+ AI (LexisNexis), a research platform for SEC filings, regulations and accounting standards.</li>
+    <li>Built the AI chatbot interface with streaming answers and cited sources, plus AI-assisted search and smart filters that share one research context.</li>
+    <li>Made result sets of tens of thousands of filings and wide comparison matrices scroll smoothly with virtualized rendering, memoization and lazy loading.</li>
+    <li>Set frontend architecture, reviewed code and planned releases with an Agile team; refactored legacy modules for maintainability.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Senior Software Engineer &mdash; FiveRivers Technologies, Lahore</b><span class="when">Feb 2021 &ndash; Mar 2022</span></div>
+  <ul>
+    <li>Built React and TypeScript applications for international clients, including SparkCognition (USA).</li>
+    <li>Delivered enterprise dashboards and analytics serving 60,000+ users; gathered requirements with clients and planned delivery.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Software Developer &mdash; B4U Soft, Lahore</b><span class="when">Feb 2019 &ndash; Feb 2021</span></div>
+  <ul>
+    <li>Built and maintained React web applications and shared UI components; refactored a legacy frontend for performance.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Web Developer &mdash; Async Soft Tech, Lahore</b><span class="when">Aug 2017 &ndash; Apr 2018</span></div>
+  <ul>
+    <li>Built customer-facing websites and custom WordPress themes with designers and backend engineers.</li>
+  </ul>
+</div>
+
+<h2 style="break-before: page; margin-top: 0">Selected projects</h2>
+<div class="item">
+  <div class="head"><b>Vyspero &mdash; AI support agent for Shopify stores</b><span class="when">Oct 2026 &ndash; Present</span></div>
+  <div class="sub">Founder and sole engineer &middot; vyspero.com &middot; NestJS, Prisma, PostgreSQL + pgvector, React, Docker, Caddy</div>
+  <ul>
+    <li>A store adds one script tag; the agent answers shoppers from that store's own products, policies and FAQs, and hands off to a person instead of guessing.</li>
+    <li>Crawler builds each store's knowledge base into pgvector, skips unchanged content by hash and refreshes live stores every 6 hours.</li>
+    <li>Agent loop with tool calling, Server-Sent Events streaming and a fallback chain across OpenAI, Gemini and Groq; links not in the store's data are stripped before the customer sees them.</li>
+    <li>Dependency-free TypeScript widget in Shadow DOM (14 kB gzipped) with product cards, Shopify "Buy now" links and product-page awareness.</li>
+    <li>Verified Shopify order lookup (checked in code, audited, rate limited); WhatsApp cash-on-delivery confirmation through per-store OAuth apps, secrets encrypted with AES-256-GCM.</li>
+    <li>Owner panel with live chat takeover and read receipts; deployed on Hetzner with nightly backups; 435 automated tests.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>PepsiCo manufacturing analytics</b><span class="when">Client project</span></div>
+  <ul>
+    <li>Production-monitoring and KPI dashboards in React, TypeScript and Highcharts, with filtering and drill-down for plant managers.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Delivery Delight &mdash; food-truck ordering and delivery</b><span class="when">Full-stack</span></div>
+  <ul>
+    <li>NestJS backend with PostGIS delivery-radius search, Stripe payments with idempotent webhooks, BullMQ scheduled orders, real-time order status over WebSockets and Redis pub/sub, and an RBAC admin for orders and refunds.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Visalay &mdash; visa application platform</b><span class="when">Solo full-stack &middot; visalay.pk</span></div>
+  <ul>
+    <li>Multi-tenant platform for visa agencies: step-by-step application builder, document upload and verification with OCR extraction, client tracking portal. React, Express, Prisma, PostgreSQL, Redis, BullMQ, Socket.io.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>ProofVault AI &mdash; document intelligence (in progress)</b><span class="when">github.com/bakar-dev/proofvault</span></div>
+  <ul>
+    <li>Multi-tenant RAG over private documents where authorization is part of the retrieval query and every answer cites its source page; CI on GitHub Actions.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<p><b>BS Computer Science</b> &mdash; Punjab University College of Information Technology (PUCIT), Lahore</p>
+</body>
+</html>

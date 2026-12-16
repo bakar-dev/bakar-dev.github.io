@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Sparkles } from "lucide-react";
+import { ArrowDown, FileText, Sparkles } from "lucide-react";
 import { profile } from "@/lib/data";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { scrollToSection } from "@/components/os/SmoothScroll";
@@ -197,6 +197,13 @@ export function Hero() {
           >
             <Sparkles className="size-4" />
             View missions
+          </MagneticButton>
+          <MagneticButton
+            variant="outline"
+            onClick={() => window.open(profile.resume, "_blank", "noopener")}
+          >
+            <FileText className="size-4" />
+            Resume
           </MagneticButton>
           <MagneticButton
             variant="outline"

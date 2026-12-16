@@ -99,9 +99,10 @@ function runCommand(
     case "resume":
       out.push({
         type: "out",
-        text: `${profile.name} · ${profile.role}\n${profile.yearsExperience}+ years · ${profile.availability}\nStack: Next.js, React, TypeScript, Node, Postgres, OpenAI, AWS`,
+        text: `${profile.name} · ${profile.role}\n${profile.yearsExperience}+ years · ${profile.availability}\nStack: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, pgvector, Docker`,
       });
-      out.push({ type: "sys", text: "download → /resume.pdf (add your file to /public)" });
+      out.push({ type: "sys", text: "opening resume.pdf…" });
+      if (typeof window !== "undefined") window.open(profile.resume, "_blank", "noopener");
       break;
     case "contact":
       out.push({
@@ -198,7 +199,7 @@ export function Terminal() {
         index="06"
         kicker="Developer Terminal"
         title="For the people who'd rather type."
-        description="A real command interface. Try help, projects, open intelligize, or skills — it actually runs."
+        description="A real command interface. Try help, projects, open vyspero, or resume — it actually runs."
       />
 
       <div

@@ -59,9 +59,9 @@ const docs: Doc[] = [
     id: "ai",
     label: "AI work",
     anchor: "projects",
-    keywords: ["ai", "agent", "agents", "llm", "openai", "rag", "ml", "model", "models", "machine"],
+    keywords: ["ai", "agent", "agents", "llm", "openai", "rag", "ml", "model", "models", "machine", "vector", "embeddings", "chatbot"],
     build: () =>
-      `On the AI side, ${profile.name} builds AI-powered product interfaces: at Intelligize+ AI he works on the AI chatbot UI, AI-assisted automatic search and smart filters over SEC filings; and on Visalay he built AI document OCR that reads applicants' documents to auto-fill and validate visa applications. See the Intelligize+ AI and Visalay missions.`,
+      `On the AI side, ${profile.name} founded and built Vyspero on his own: a live AI support agent for Shopify stores with a pgvector knowledge base, a streaming agent with tool calling, guardrails enforced in code and a fallback chain across OpenAI, Gemini and Groq. At Intelligize+ AI (LexisNexis) he leads the AI chatbot UI, AI-assisted search and smart filters over SEC filings. He is also building ProofVault, a multi-tenant RAG system where authorization is part of retrieval, and built OCR document extraction for Visalay.`,
   },
   {
     id: "projects",
@@ -121,7 +121,7 @@ function score(query: string, doc: Doc) {
 
 export const suggestedQuestions = [
   "What projects has Muhib built?",
-  "Does Muhib do WordPress development?",
+  "Tell me about Vyspero",
   "What AI systems has he worked on?",
   "What's the tech stack?",
   "How can I get in touch?",
