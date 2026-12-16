@@ -20,7 +20,7 @@ export const profile = {
     "7+ years shipping SaaS and enterprise web apps in React, Next.js, Node.js and NestJS. Principal Software Engineer at NorthBay Solutions, and founder of Vyspero, a live AI support agent for Shopify stores.",
   location: "Lahore, Pakistan · open to remote",
   email: "muhib.bakar@gmail.com",
-  resume: "/resume.pdf",
+  resume: "/resume.pdf?v=2026-12-16", // bump v when the PDF changes
   availability: "Open to senior, staff & founding engineer roles",
   yearsExperience: 7,
   shipped: 15,
