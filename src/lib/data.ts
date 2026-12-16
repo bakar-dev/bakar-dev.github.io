@@ -146,10 +146,10 @@ export type Skill = {
 
 export const skills: Skill[] = [
   // Frontend
-  { id: "react", label: "React", group: "Frontend", level: 0.97, projects: ["vyspero", "intelligize", "wxw", "visalay", "yellowschool", "mountaintop"] },
-  { id: "typescript", label: "TypeScript", group: "Frontend", level: 0.96, projects: ["vyspero", "proofvault", "intelligize", "mountaintop", "yellowschool", "visalay", "wxw"] },
-  { id: "nextjs", label: "Next.js", group: "Frontend", level: 0.9, projects: ["proofvault"] },
-  { id: "tailwind", label: "Tailwind", group: "Frontend", level: 0.9, projects: ["visalay", "yellowschool", "wxw"] },
+  { id: "react", label: "React", group: "Frontend", level: 0.97, projects: ["vyspero", "intelligize", "wxw", "yellowschool", "mountaintop"] },
+  { id: "typescript", label: "TypeScript", group: "Frontend", level: 0.96, projects: ["vyspero", "intelligize", "mountaintop", "yellowschool", "wxw"] },
+  { id: "nextjs", label: "Next.js", group: "Frontend", level: 0.9, projects: [] },
+  { id: "tailwind", label: "Tailwind", group: "Frontend", level: 0.9, projects: ["yellowschool", "wxw"] },
   { id: "widget", label: "Embeddable widgets", group: "Frontend", level: 0.86, projects: ["vyspero"] },
   { id: "virtualized", label: "Virtualized UI", group: "Frontend", level: 0.9, projects: ["intelligize"] },
   { id: "perf", label: "Web Performance", group: "Frontend", level: 0.9, projects: ["intelligize", "mountaintop", "vyspero"] },
@@ -157,28 +157,26 @@ export const skills: Skill[] = [
   { id: "scheduling", label: "Scheduling / Calendar", group: "Frontend", level: 0.85, projects: ["yellowschool", "wxw"] },
   { id: "wordpress", label: "WordPress", group: "Frontend", level: 0.8, projects: ["technotweak", "lovebeyondautism", "bendlawgroup"] },
   // Backend
-  { id: "node", label: "Node.js", group: "Backend", level: 0.93, projects: ["vyspero", "proofvault", "visalay", "wxw"] },
+  { id: "node", label: "Node.js", group: "Backend", level: 0.93, projects: ["vyspero", "wxw"] },
   { id: "nestjs", label: "NestJS", group: "Backend", level: 0.9, projects: ["vyspero", "wxw"] },
-  { id: "postgres", label: "PostgreSQL", group: "Backend", level: 0.9, projects: ["vyspero", "proofvault", "visalay", "wxw"] },
-  { id: "prisma", label: "Prisma", group: "Backend", level: 0.86, projects: ["vyspero", "visalay"] },
-  { id: "redis", label: "Redis / BullMQ", group: "Backend", level: 0.82, projects: ["visalay", "wxw"] },
-  { id: "realtime", label: "SSE / WebSockets", group: "Backend", level: 0.86, projects: ["vyspero", "wxw", "visalay"] },
-  { id: "rest", label: "REST APIs", group: "Backend", level: 0.92, projects: ["vyspero", "intelligize", "visalay", "wxw"] },
+  { id: "postgres", label: "PostgreSQL", group: "Backend", level: 0.9, projects: ["vyspero", "wxw"] },
+  { id: "prisma", label: "Prisma", group: "Backend", level: 0.86, projects: ["vyspero"] },
+  { id: "redis", label: "Redis / BullMQ", group: "Backend", level: 0.82, projects: ["wxw"] },
+  { id: "realtime", label: "SSE / WebSockets", group: "Backend", level: 0.86, projects: ["vyspero", "wxw"] },
+  { id: "rest", label: "REST APIs", group: "Backend", level: 0.92, projects: ["vyspero", "intelligize", "wxw"] },
   { id: "php", label: "PHP", group: "Backend", level: 0.7, projects: ["technotweak", "lovebeyondautism", "bendlawgroup"] },
   // AI
-  { id: "rag", label: "RAG / pgvector", group: "AI", level: 0.92, projects: ["vyspero", "proofvault"] },
+  { id: "rag", label: "RAG / pgvector", group: "AI", level: 0.92, projects: ["vyspero"] },
   { id: "tools", label: "LLM tool calling", group: "AI", level: 0.9, projects: ["vyspero"] },
   { id: "streaming", label: "Streaming chat", group: "AI", level: 0.9, projects: ["vyspero", "intelligize"] },
-  { id: "guardrails", label: "AI guardrails", group: "AI", level: 0.86, projects: ["vyspero", "proofvault"] },
+  { id: "guardrails", label: "AI guardrails", group: "AI", level: 0.86, projects: ["vyspero"] },
   { id: "aisearch", label: "AI Search & Filters", group: "AI", level: 0.88, projects: ["intelligize"] },
-  { id: "ocr", label: "Document OCR", group: "AI", level: 0.82, projects: ["visalay"] },
   // Infra
-  { id: "docker", label: "Docker / Caddy", group: "Infra", level: 0.88, projects: ["vyspero", "visalay"] },
+  { id: "docker", label: "Docker / Caddy", group: "Infra", level: 0.88, projects: ["vyspero"] },
   { id: "shopify", label: "Shopify API", group: "Infra", level: 0.84, projects: ["vyspero"] },
   { id: "whatsapp", label: "WhatsApp API", group: "Infra", level: 0.78, projects: ["vyspero"] },
   { id: "stripe", label: "Stripe / Payments", group: "Infra", level: 0.85, projects: ["wxw"] },
   { id: "maps", label: "Maps / PostGIS", group: "Infra", level: 0.82, projects: ["wxw"] },
-  { id: "ci", label: "GitHub Actions", group: "Infra", level: 0.82, projects: ["proofvault"] },
   { id: "aws", label: "AWS", group: "Infra", level: 0.78, projects: ["intelligize", "wxw"] },
 ];
 
@@ -413,56 +411,8 @@ export const projects: Project[] = [
     links: [{ label: "Visit Delivery Delight", href: "https://wxwdelivery.com" }],
   },
   {
-    id: "proofvault",
-    code: "MISSION 04",
-    name: "ProofVault AI",
-    tagline: "Multi-tenant document Q&A where authorization is part of retrieval",
-    status: "ACTIVE",
-    year: "2026",
-    accent: "#b07bff",
-    role: "Solo build · open source",
-    stack: ["TypeScript", "Node.js", "PostgreSQL", "pgvector", "RAG", "GitHub Actions"],
-    url: "https://github.com/bakar-dev/proofvault",
-    metrics: [
-      { label: "Type", value: "Open source" },
-      { label: "Focus", value: "Secure RAG" },
-      { label: "CI", value: "GitHub Actions" },
-    ],
-    overview:
-      "ProofVault is a document intelligence workspace: an organization uploads private PDF and DOCX files, they are processed into page-aligned, embedded chunks, and users ask questions that are answered only from documents they are allowed to see, with every claim pointing back to its page.",
-    problem:
-      "Most \"chat with your PDF\" systems retrieve first and filter permissions afterwards, which can leak a forbidden passage into the model's context. In a multi-tenant product that is a data breach.",
-    architecture: [
-      "Authentication and session security built first, before any document handling",
-      "Multi-tenancy with an isolation invariant tested in CI",
-      "Authorization applied inside the retrieval query, not after it",
-      "Page-aligned chunks so every answer cites a specific page",
-    ],
-    decisions: [
-      {
-        title: "Authorization inside retrieval",
-        body: "The vector query itself only sees chunks the user may read, so no amount of prompt manipulation can surface another tenant's text.",
-      },
-      {
-        title: "Built in phases with CI from day one",
-        body: "Security foundations (auth, sessions, tenancy) are finished and tested before the AI features are layered on.",
-      },
-    ],
-    challenges: [
-      {
-        title: "Proving isolation",
-        body: "Tenant isolation is an invariant with its own tests, not a convention, so a regression fails the build.",
-      },
-    ],
-    results: [
-      "Authentication, sessions and multi-tenant isolation complete, with CI green.",
-      "Upload, processing pipeline and cited answers are the next phases.",
-    ],
-    links: [{ label: "View on GitHub", href: "https://github.com/bakar-dev/proofvault" }],
-  },
-  {
     id: "mountaintop",
-    code: "MISSION 05",
+    code: "MISSION 04",
     name: "PepsiCo · MountainTop",
     tagline: "Production insights, KPI & analytics dashboards for PepsiCo",
     status: "COMPLETED",
@@ -509,65 +459,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "visalay",
-    code: "MISSION 06",
-    name: "Visalay",
-    tagline: "Visa platform with AI document OCR — built end to end",
-    status: "COMPLETED",
-    year: "2023",
-    accent: "#ffb86b",
-    role: "Full-Stack Engineer (Node.js · React) — solo build",
-    stack: ["React", "Node.js", "PostgreSQL", "AI Integrations", "Document OCR", "Tailwind"],
-    url: "https://visalay.pk",
-    metrics: [
-      { label: "Role", value: "Solo full-stack" },
-      { label: "AI", value: "Document OCR" },
-      { label: "Region", value: "Pakistan" },
-    ],
-    overview:
-      "Visalay is a Pakistan-based visa & immigration platform I built entirely on my own — Node.js backend and React frontend — including AI integrations with document OCR that read applicants' documents to auto-fill and validate their applications.",
-    problem:
-      "Visa applications are document-heavy and error-prone. Applicants re-type details off passports and papers by hand, and a single mistake can derail a submission.",
-    architecture: [
-      "React frontend with a guided, multi-step application flow",
-      "Node.js backend owning data, validation and the application lifecycle",
-      "AI document OCR: extract fields from uploaded documents to auto-fill forms",
-      "Validation that cross-checks OCR output against entered data",
-      "PostgreSQL data layer with application status tracking",
-    ],
-    decisions: [
-      {
-        title: "OCR to kill manual data entry",
-        body: "Instead of making applicants transcribe documents, OCR reads them and pre-fills the form — fewer errors, far less friction on the most painful step.",
-      },
-      {
-        title: "Owned the full stack",
-        body: "Building both backend and frontend meant the data model, the API and the UX could be designed as one coherent system, end to end.",
-      },
-      {
-        title: "Guided flows over blank forms",
-        body: "For high-stakes, unfamiliar paperwork, a validated step-by-step flow beats a long form — the product reduces ambiguity at every step.",
-      },
-    ],
-    challenges: [
-      {
-        title: "Reliable OCR on messy documents",
-        body: "Real-world scans and photos are noisy. Extracting trustworthy fields and gracefully handling low-confidence reads was the core AI problem.",
-      },
-      {
-        title: "Clarity in a high-stakes domain",
-        body: "Immigration is stressful and error-intolerant — the UX had to surface exactly what's needed and catch mistakes before submission.",
-      },
-    ],
-    results: [
-      "Shipped a complete visa platform solo — backend, frontend and AI OCR.",
-      "OCR-powered auto-fill cut manual data entry and reduced application errors.",
-    ],
-    links: [{ label: "Visit Visalay", href: "https://visalay.pk" }],
-  },
-  {
     id: "yellowschool",
-    code: "MISSION 07",
+    code: "MISSION 05",
     name: "Yellow School",
     tagline: "Tutoring marketplace — calendar scheduling & booking UI",
     status: "COMPLETED",
@@ -616,7 +509,7 @@ export const projects: Project[] = [
   },
   {
     id: "technotweak",
-    code: "MISSION 08",
+    code: "MISSION 06",
     name: "TechnoTweak",
     tagline: "Web & app development agency (Pakistan & USA) — WordPress, Shopify & custom software",
     status: "COMPLETED",
@@ -674,7 +567,7 @@ export const projects: Project[] = [
   },
   {
     id: "lovebeyondautism",
-    code: "MISSION 09",
+    code: "MISSION 07",
     name: "Love Beyond Autism",
     tagline: "Nonprofit advocacy site — accessible, emotionally resonant WordPress build",
     status: "COMPLETED",
@@ -732,7 +625,7 @@ export const projects: Project[] = [
   },
   {
     id: "bendlawgroup",
-    code: "MISSION 10",
+    code: "MISSION 08",
     name: "Bend Law Group",
     tagline: "Legal services firm — professional WordPress site with lead-capture focus",
     status: "COMPLETED",

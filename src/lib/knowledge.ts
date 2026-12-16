@@ -61,7 +61,7 @@ const docs: Doc[] = [
     anchor: "projects",
     keywords: ["ai", "agent", "agents", "llm", "openai", "rag", "ml", "model", "models", "machine", "vector", "embeddings", "chatbot"],
     build: () =>
-      `On the AI side, ${profile.name} founded and built Vyspero on his own: a live AI support agent for Shopify stores with a pgvector knowledge base, a streaming agent with tool calling, guardrails enforced in code and a fallback chain across OpenAI, Gemini and Groq. At Intelligize+ AI (LexisNexis) he leads the AI chatbot UI, AI-assisted search and smart filters over SEC filings. He is also building ProofVault, a multi-tenant RAG system where authorization is part of retrieval, and built OCR document extraction for Visalay.`,
+      `On the AI side, ${profile.name} founded and built Vyspero on his own: a live AI support agent for Shopify stores with a pgvector knowledge base, a streaming agent with tool calling, guardrails enforced in code and a fallback chain across OpenAI, Gemini and Groq. At Intelligize+ AI (LexisNexis) he leads the AI chatbot UI, AI-assisted search and smart filters over SEC filings.`,
   },
   {
     id: "projects",
