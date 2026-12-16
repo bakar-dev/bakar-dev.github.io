@@ -84,17 +84,14 @@
   </ul>
 </div>
 
-<h2>Selected projects</h2>
+<h2 style="break-before: page; margin-top: 0">Selected projects</h2>
 <div class="item">
   <div class="head"><b>Vyspero &mdash; AI support agent for Shopify stores</b><span class="when">Oct 2026 &ndash; Present</span></div>
   <div class="sub">Founder and sole engineer &middot; vyspero.com &middot; NestJS, Prisma, PostgreSQL + pgvector, React, Docker, Caddy</div>
   <ul>
-    <li>A store adds one script tag; the agent answers shoppers from that store's own products, policies and FAQs, and hands off to a person instead of guessing.</li>
-    <li>Crawler builds each store's knowledge base into pgvector, skips unchanged content by hash and refreshes live stores every 6 hours.</li>
-    <li>Agent loop with tool calling, Server-Sent Events streaming and a fallback chain across OpenAI, Gemini and Groq; links not in the store's data are stripped before the customer sees them.</li>
-    <li>Dependency-free TypeScript widget in Shadow DOM (14 kB gzipped) with product cards, Shopify "Buy now" links and product-page awareness.</li>
-    <li>Verified Shopify order lookup (checked in code, audited, rate limited); WhatsApp cash-on-delivery confirmation through per-store OAuth apps, secrets encrypted with AES-256-GCM.</li>
-    <li>Owner panel with live chat takeover and read receipts; deployed on Hetzner with nightly backups; 435 automated tests.</li>
+    <li>One script tag adds an agent that answers shoppers from the store's own products, policies and FAQs, and hands off to a person instead of guessing.</li>
+    <li>RAG over a pgvector knowledge base, an agent loop with tool calling and streaming, guardrails enforced in code, and a 14 kB embeddable widget.</li>
+    <li>Shopify order lookup, live human takeover and WhatsApp order confirmation; deployed on Hetzner with 435 automated tests.</li>
   </ul>
 </div>
 <div class="item">
@@ -105,6 +102,12 @@
     <li>Video visits on LiveKit: waiting room with provider admit, automatic rejoin after dropped connections, host controls verified on the server, noise suppression; per-provider Zoom option with fresh host start links.</li>
     <li>Re-runnable migration of schedules and messages from the legacy platform; typed-name e-signatures and co-signing in the form builder.</li>
     <li>Hardened CI/CD: SHA-pinned actions, gitleaks secret scanning, config from AWS Secrets Manager, health-checked deploys.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><b>Intelligize+ AI (LexisNexis)</b><span class="when">via NorthBay Solutions &middot; intelligize.com</span></div>
+  <ul>
+    <li>AI legal and SEC-filings research used by most Am Law 100 firms and all Big Four accounting firms; chatbot with cited answers, AI search, smart filters and virtualized data grids.</li>
   </ul>
 </div>
 <div class="item">
