@@ -148,7 +148,7 @@ export const skills: Skill[] = [
   // Frontend
   { id: "react", label: "React", group: "Frontend", level: 0.97, projects: ["vyspero", "intelligize", "wxw", "yellowschool", "mountaintop"] },
   { id: "typescript", label: "TypeScript", group: "Frontend", level: 0.96, projects: ["vyspero", "intelligize", "mountaintop", "yellowschool", "wxw"] },
-  { id: "nextjs", label: "Next.js", group: "Frontend", level: 0.9, projects: [] },
+  { id: "nextjs", label: "Next.js", group: "Frontend", level: 0.9, projects: ["telehealth"] },
   { id: "tailwind", label: "Tailwind", group: "Frontend", level: 0.9, projects: ["yellowschool", "wxw"] },
   { id: "widget", label: "Embeddable widgets", group: "Frontend", level: 0.86, projects: ["vyspero"] },
   { id: "virtualized", label: "Virtualized UI", group: "Frontend", level: 0.9, projects: ["intelligize"] },
@@ -158,11 +158,11 @@ export const skills: Skill[] = [
   { id: "wordpress", label: "WordPress", group: "Frontend", level: 0.8, projects: ["technotweak", "lovebeyondautism", "bendlawgroup"] },
   // Backend
   { id: "node", label: "Node.js", group: "Backend", level: 0.93, projects: ["vyspero", "wxw"] },
-  { id: "nestjs", label: "NestJS", group: "Backend", level: 0.9, projects: ["vyspero", "wxw"] },
-  { id: "postgres", label: "PostgreSQL", group: "Backend", level: 0.9, projects: ["vyspero", "wxw"] },
+  { id: "nestjs", label: "NestJS", group: "Backend", level: 0.9, projects: ["telehealth", "vyspero", "wxw"] },
+  { id: "postgres", label: "PostgreSQL", group: "Backend", level: 0.9, projects: ["telehealth", "vyspero", "wxw"] },
   { id: "prisma", label: "Prisma", group: "Backend", level: 0.86, projects: ["vyspero"] },
-  { id: "redis", label: "Redis / BullMQ", group: "Backend", level: 0.82, projects: ["wxw"] },
-  { id: "realtime", label: "SSE / WebSockets", group: "Backend", level: 0.86, projects: ["vyspero", "wxw"] },
+  { id: "redis", label: "Redis / BullMQ", group: "Backend", level: 0.82, projects: ["telehealth", "wxw"] },
+  { id: "realtime", label: "SSE / WebSockets", group: "Backend", level: 0.86, projects: ["telehealth", "vyspero", "wxw"] },
   { id: "rest", label: "REST APIs", group: "Backend", level: 0.92, projects: ["vyspero", "intelligize", "wxw"] },
   { id: "php", label: "PHP", group: "Backend", level: 0.7, projects: ["technotweak", "lovebeyondautism", "bendlawgroup"] },
   // AI
@@ -172,12 +172,13 @@ export const skills: Skill[] = [
   { id: "guardrails", label: "AI guardrails", group: "AI", level: 0.86, projects: ["vyspero"] },
   { id: "aisearch", label: "AI Search & Filters", group: "AI", level: 0.88, projects: ["intelligize"] },
   // Infra
-  { id: "docker", label: "Docker / Caddy", group: "Infra", level: 0.88, projects: ["vyspero"] },
+  { id: "docker", label: "Docker / Caddy", group: "Infra", level: 0.88, projects: ["telehealth", "vyspero"] },
   { id: "shopify", label: "Shopify API", group: "Infra", level: 0.84, projects: ["vyspero"] },
   { id: "whatsapp", label: "WhatsApp API", group: "Infra", level: 0.78, projects: ["vyspero"] },
   { id: "stripe", label: "Stripe / Payments", group: "Infra", level: 0.85, projects: ["wxw"] },
   { id: "maps", label: "Maps / PostGIS", group: "Infra", level: 0.82, projects: ["wxw"] },
-  { id: "aws", label: "AWS", group: "Infra", level: 0.78, projects: ["intelligize", "wxw"] },
+  { id: "ci", label: "CI/CD & security", group: "Infra", level: 0.84, projects: ["telehealth"] },
+  { id: "aws", label: "AWS", group: "Infra", level: 0.78, projects: ["telehealth", "intelligize", "wxw"] },
 ];
 
 export const skillGroupColor: Record<Skill["group"], string> = {
@@ -293,8 +294,65 @@ export const projects: Project[] = [
     links: [{ label: "Visit Vyspero", href: "https://vyspero.com" }],
   },
   {
-    id: "intelligize",
+    id: "telehealth",
     code: "MISSION 02",
+    name: "Telehealth Platform",
+    tagline: "Multi-tenant, HIPAA-focused telehealth SaaS for a US healthcare company (client under NDA)",
+    status: "ACTIVE",
+    year: "2026 — Now",
+    accent: "#8aa2ff",
+    role: "Contract Full-Stack Engineer · remote",
+    stack: ["NestJS", "Next.js 15", "PostgreSQL", "Redis", "Elasticsearch", "LiveKit", "Zoom API", "AWS"],
+    metrics: [
+      { label: "Domain", value: "Healthcare" },
+      { label: "Video", value: "LiveKit + Zoom" },
+      { label: "Tenancy", value: "Multi-tenant" },
+    ],
+    overview:
+      "A multi-tenant telehealth platform where clinics schedule patients, run video visits, collect forms and consents, and message securely. I work across the new NestJS + Next.js platform, its video client and the legacy PHP system it replaces.",
+    problem:
+      "Video visits have to work for patients on any phone and any connection, providers must stay in control of who joins, and years of data have to move from the legacy platform without losing anything, all under healthcare privacy rules.",
+    architecture: [
+      "LiveKit video client: waiting room with provider admit, automatic rejoin after dropped connections, noise suppression",
+      "Host-only actions (mute, move to waiting room, remove) verified on the server, host links accepted only with proof",
+      "Zoom integration: meetings under each provider's own Zoom account, fresh host start links, per-provider switch",
+      "Re-runnable migration scripts for schedules and private messages from the legacy platform",
+      "Form builder with typed-name e-signatures, co-signers and parental consent on shared links",
+      "CI/CD with pinned actions, secret scanning and config from AWS Secrets Manager",
+    ],
+    decisions: [
+      {
+        title: "Trust the server, not the link",
+        body: "Every host-only route checks the host on the server, so a forwarded link cannot give a patient control of the call.",
+      },
+      {
+        title: "Migrations you can run twice",
+        body: "Imports from the legacy system are idempotent and report who was left out, so each clinic can be moved, checked and re-run safely.",
+      },
+      {
+        title: "Secrets never live in the repo or the runner",
+        body: "Server config comes from AWS Secrets Manager, S3 and SES use EC2 instance roles, and CI blocks any commit that adds a secret.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Calls that survive real networks",
+        body: "Patients join from phones on weak connections. Automatic rejoin, a join flow that retries instead of bouncing people back, and layouts that keep every button on screen made calls reliable.",
+      },
+      {
+        title: "Two video systems at once",
+        body: "Some providers move to Zoom while their clinic stays on in-house video, so meeting creation, start links and join buttons switch per provider.",
+      },
+    ],
+    results: [
+      "Shipped waiting rooms, host controls and reconnects for video visits.",
+      "Moved legacy schedules and messages into the new platform with repeatable imports.",
+      "Hardened the delivery pipeline: SHA-pinned actions, gitleaks, health-checked deploys.",
+    ],
+  },
+  {
+    id: "intelligize",
+    code: "MISSION 03",
     name: "Intelligize+ AI",
     tagline: "AI legal & SEC-filings research — chatbot, smart search & analytics",
     status: "ACTIVE",
@@ -353,7 +411,7 @@ export const projects: Project[] = [
   },
   {
     id: "wxw",
-    code: "MISSION 03",
+    code: "MISSION 04",
     name: "Delivery Delight",
     tagline: "On-demand delivery — maps, ordering, payments & scheduling",
     status: "SCALING",
@@ -412,7 +470,7 @@ export const projects: Project[] = [
   },
   {
     id: "mountaintop",
-    code: "MISSION 04",
+    code: "MISSION 05",
     name: "PepsiCo · MountainTop",
     tagline: "Production insights, KPI & analytics dashboards for PepsiCo",
     status: "COMPLETED",
@@ -460,7 +518,7 @@ export const projects: Project[] = [
   },
   {
     id: "yellowschool",
-    code: "MISSION 05",
+    code: "MISSION 06",
     name: "Yellow School",
     tagline: "Tutoring marketplace — calendar scheduling & booking UI",
     status: "COMPLETED",
@@ -509,7 +567,7 @@ export const projects: Project[] = [
   },
   {
     id: "technotweak",
-    code: "MISSION 06",
+    code: "MISSION 07",
     name: "TechnoTweak",
     tagline: "Web & app development agency (Pakistan & USA) — WordPress, Shopify & custom software",
     status: "COMPLETED",
@@ -567,7 +625,7 @@ export const projects: Project[] = [
   },
   {
     id: "lovebeyondautism",
-    code: "MISSION 07",
+    code: "MISSION 08",
     name: "Love Beyond Autism",
     tagline: "Nonprofit advocacy site — accessible, emotionally resonant WordPress build",
     status: "COMPLETED",
@@ -625,7 +683,7 @@ export const projects: Project[] = [
   },
   {
     id: "bendlawgroup",
-    code: "MISSION 08",
+    code: "MISSION 09",
     name: "Bend Law Group",
     tagline: "Legal services firm — professional WordPress site with lead-capture focus",
     status: "COMPLETED",
